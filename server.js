@@ -10,11 +10,15 @@ const { notFound, errorHandler } = require('./middleware/errorHandler');
 const authRoutes = require('./routes/authRoutes');
 const contactRoutes = require('./routes/contactRoutes');
 const projectRoutes = require('./routes/projectRoutes');
+const experienceRoutes = require('./routes/experienceRoutes');
 const resumeRoutes = require('./routes/resumeRoutes');
 
 connectDB();
 
 const app = express();
+
+// Trust first proxy (required for accurate IP rate limiting on Render/Railway/etc.)
+app.set('trust proxy', 1);
 
 // Security headers
 app.use(helmet());
@@ -54,6 +58,7 @@ app.get('/api/health', (req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/contact', contactRoutes);
 app.use('/api/projects', projectRoutes);
+app.use('/api/experience', experienceRoutes);
 app.use('/api/resume', resumeRoutes);
 
 // 404 & global error handling
